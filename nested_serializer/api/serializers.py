@@ -1,0 +1,14 @@
+from .models import Singer , Song
+from rest_framework import serializers
+
+class SongSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Song
+        fields = ['id' , 'title' , 'singer' , 'duration']
+
+class SingerSerializer(serializers.ModelSerializer) :
+    # here we will use nested serializer
+    sangedsongs = SongSerializer(many = True , read_only = True)
+    class Meta:
+        model = Singer
+        fields = ['id' , 'name' , 'gender' , 'sangedsongs']        
